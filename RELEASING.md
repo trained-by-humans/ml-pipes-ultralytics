@@ -23,8 +23,8 @@ For release candidates, exact pins to the tested framework candidate are
 allowed. Stable releases should use documented, tested bounds rather than
 permanent exact framework pins.
 
-The `0.1.4` release uses stable `ml-pipes-core` and `ml-pipes-vision` bounds
-of `>=0.1.3,<0.2.0`. Test against the published `0.1.3` baseline before
+The current `ml-pipes-core` and `ml-pipes-vision` bounds are
+`>=0.1.4,<0.2.0`. Test against the published `0.1.4` baseline before
 releasing. Widening the range to the next minor release requires a new
 compatibility check. Keep the installation guide and `CHANGELOG.md` aligned
 with any dependency changes.

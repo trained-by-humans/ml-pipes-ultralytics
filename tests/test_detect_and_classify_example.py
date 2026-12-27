@@ -28,7 +28,7 @@ BEAR_CLASS_IDS = (0, 2, 4, 5, 6, 7)
 def no_font_downloads(monkeypatch: pytest.MonkeyPatch) -> None:
     # Native plotting falls back to Pillow's bundled font if Arial is absent.
     # Unit tests should never attempt Ultralytics' optional font download.
-    monkeypatch.setattr("ultralytics.utils.plotting.check_font", lambda font: font)
+    monkeypatch.setattr("ultralytics.utils.plotting.check_font", lambda font: font, raising=False)
 
 
 @pytest.fixture
