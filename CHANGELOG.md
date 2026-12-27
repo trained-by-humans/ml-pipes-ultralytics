@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.6
+
+### Changed
+
+- Raise the ml-pipes Core and Vision baseline to 0.1.4.
+- Raise the Ultralytics baseline to 8.4.262, with an upper bound of <8.5.
+
+### Fixed
+
+- Keep `results.ToDataFrame()` returning a `polars.DataFrame` with newer
+  Ultralytics releases.
+
+[Full comparison with 0.1.5](https://github.com/trained-by-humans/ml-pipes-ultralytics/compare/v0.1.5...v0.1.6)
+
 ## 0.1.5
 
 ### Changed
