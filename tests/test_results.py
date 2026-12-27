@@ -9,7 +9,7 @@ import numpy.typing as npt
 import pytest
 from PIL.Image import Image
 from polars import DataFrame
-from torch import float32
+from torch import float32, tensor
 from ultralytics.engine.results import Results
 
 from ml_pipes.ultralytics import results as result_ops
@@ -104,9 +104,10 @@ def test_conversions_forward_format_options_and_preserve_native_output(
     operator_class, method_name: str, options: dict, native_result: Mock
 ) -> None:
     method = getattr(native_result, method_name)
-    method.return_value = sentinel.native_output
+    output = DataFrame({"class": [0]}) if method_name == "to_df" else sentinel.native_output
+    method.return_value = output
 
-    assert operator_class(**options)(native_result) is sentinel.native_output
+    assert operator_class(**options)(native_result) is output
     method.assert_called_once_with(**({"normalize": False, "decimals": 5} | options))
 
 
@@ -179,6 +180,20 @@ def test_native_result_errors_are_not_swallowed(
         operator(native_result)
     assert raised.value is error
     method.assert_called_once()
+
+
+def test_to_dataframe_returns_polars_with_installed_ultralytics() -> None:
+    result = Results(
+        orig_img=np.zeros((32, 32, 3), dtype=np.uint8),
+        path="image.jpg",
+        names={0: "object"},
+        boxes=tensor([[2, 4, 8, 16, 0.75, 0]]),
+    )
+
+    output = result_ops.ToDataFrame(normalize=True, decimals=3)(result)
+
+    assert isinstance(output, DataFrame)
+    assert output.to_dicts() == result.summary(normalize=True, decimals=3)
 
 
 def test_return_annotations_describe_native_dataframe_and_plot_outputs() -> None:

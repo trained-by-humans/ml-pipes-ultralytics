@@ -35,7 +35,7 @@ requires-python = ">=3.10"
 dependencies = [
     "ml-pipes-core>=0.1.4,<0.2.0",
     "ml-pipes-vision>=0.1.4,<0.2.0",
-    "ultralytics>=8.4.212,<8.5",
+    "ultralytics>=8.4.262,<8.5",
     "polars>=0.20.0",
 ]
 

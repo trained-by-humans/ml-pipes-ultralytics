@@ -116,7 +116,8 @@ class ToDataFrame:
         self.decimals = decimals
 
     def __call__(self, results: Results) -> DataFrame:
-        return results.to_df(normalize=self.normalize, decimals=self.decimals)
+        table = results.to_df(normalize=self.normalize, decimals=self.decimals)
+        return table if isinstance(table, DataFrame) else DataFrame(table)
 
 
 @Operator

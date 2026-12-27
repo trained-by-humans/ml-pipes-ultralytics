@@ -22,7 +22,7 @@ with their dependencies, including NumPy, OpenCV, and PyTorch. The tutorials
 do not require a separate vision-operator installation.
 
 The package requires `ml-pipes-core` and `ml-pipes-vision` in the range
-`>=0.1.4,<0.2.0`. Ultralytics must be in the range `>=8.4.212,<8.5`.
+`>=0.1.4,<0.2.0`. Ultralytics must be in the range `>=8.4.262,<8.5`.
 CI checks Python 3.10 through 3.13 with the lowest and latest permitted
 Ultralytics releases; framework version `0.1.4` is the tested baseline. The
 framework and Ultralytics upper bounds exclude their next minor releases
