@@ -49,7 +49,7 @@ Changelog = "https://github.com/trained-by-humans/ml-pipes-ultralytics/releases"
 [project.optional-dependencies]
 test = ["pytest>=8"]
 docs = [
-    "mkdocs-pixel-lab==0.2.0",
+    "mkdocs-pixel-lab==0.2.6",
 ]
 
 [tool.hatch.build.targets.wheel]
